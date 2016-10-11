@@ -20,11 +20,25 @@ Similar trick for EXCEPT--> NOT IN
 <br/>
 Break query into smaller parts first. First, we take a look at Sailor 1.
 <br/>
-![](https://github.com/cchao595/scribenotes/blob/master/5.png)
+![](https://github.com/cchao595/scribenotes/blob/master/5a.png)
 <br/>
-Hint says that we can look at the negation of boats reserved by Sailor 1.  
+Hint says that we can look at the negation of boats reserved by Sailor 1.
+<br/>
+![](https://github.com/cchao595/scribenotes/blob/master/6.png) 
+<br/>
 For each boat, we want only boats that have not been reserved by Sailor 1. Equivalent statement: Select the boats which have not been reserved by Sailor 1.
+<br/>
+![](https://github.com/cchao595/scribenotes/blob/master/7.png)
 <br/>
 Want to be able to express "All sailors without unreserved boats." Double negation is present in "without unreserved". To go from one sailor to all sailors, we take s.sid and s.name from Sailors. We use NOT EXISTS check if the query is true. 
 <br/>
-Alternatively:
+Alternatively, we can approach the problem the following way:  
+![](https://github.com/cchao595/scribenotes/blob/master/8.png)
+The general structure of nested query of a statement "noun verb noun":  
+NOUN--> NOUN--> VERB  
+ENTITY1--> ENTITY2--> RELATIONSHIP  
+Check [Instabase](https://www.instabase.com/ewu/w4111-public/fs/Instabase%20Drive/Examples/sql.ipynb) to see the swap between Reserves and Boats and why the outputs are different.  
+
+
+
+
